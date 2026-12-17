@@ -1,0 +1,14 @@
+{% extends 'blog/base.html' %}
+
+{% block title %}{{ post.title }}{% endblock %}
+
+{% block content %}
+    <div class="post-card">
+        <h1>{{ post.title }}</h1>
+        <p class="date">Опубликовано: {{ post.created_at|date:"d.m.Y H:i" }}</p>
+        <hr>
+        <p>{{ post.content|linebreaks }}</p>
+    </div>
+
+    <a href="{% url 'post_list' %}">← Вернуться ко всем постам</a>
+{% endblock %}

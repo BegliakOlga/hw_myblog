@@ -1,0 +1,18 @@
+{% extends 'blog/base.html' %}
+
+{% block title %}Все посты — Мой блог{% endblock %}
+
+{% block content %}
+    <h1>Список постов</h1>
+
+    {% for post in posts %}
+        <div class="post-card">
+            <h2><a href="{% url 'post_detail' post.pk %}">{{ post.title }}</a></h2>
+            <p class="date">Опубликовано: {{ post.created_at|date:"d.m.Y H:i" }}</p>
+            <p>{{ post.content|truncatewords:30 }}</p>
+            <a href="{% url 'post_detail' post.pk %}">Читать далее →</a>
+        </div>
+    {% empty %}
+        <p>Пока нет ни одного поста.</p>
+    {% endfor %}
+{% endblock %}
