@@ -1,9 +1,6 @@
 from django.shortcuts import render, get_object_or_404, redirect
 from .models import Post
 
-from django.contrib.auth.forms import UserCreationForm
-from django.contrib.auth import login
-from django.contrib.auth.views import LoginView
 
 
 def post_list(request):
@@ -22,3 +19,5 @@ def post_create(request):
             Post.objects.create(title=title, content=content)
             return redirect('post_list')
     return render(request, 'blog/post_create.html')
+
+
