@@ -24,7 +24,7 @@ urlpatterns = [
 ]
 
 urlpatterns += [
-    path('register/', views.register, name='register'),
-    path('login/', views.CustomLoginView.as_view(), name='login'),
-    path('logout/', LogoutView.as_view(next_page='post_list'), name='logout'),
+#    path('register/', views.register, name='register'),
+#    path('login/', views.CustomLoginView.as_view(), name='login'),
+#   path('logout/', LogoutView.as_view(next_page='post_list'), name='logout'),
 ]
